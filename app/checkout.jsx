@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { price } from "../lib/store";
 
-const attemptKey = "golden-thread-checkout-id";
-const requestKey = "golden-thread-checkout-request";
+const attemptKey = "izya-checkout-id";
+const requestKey = "izya-checkout-request";
+const legacyKeys = {
+  [attemptKey]: "golden-thread-checkout-id",
+  [requestKey]: "golden-thread-checkout-request",
+};
 const scriptUrl = "https://checkout.razorpay.com/v1/checkout.js";
 const messages = {
   stock:
@@ -25,7 +29,11 @@ const messages = {
 
 function remembered(key) {
   try {
-    return sessionStorage.getItem(key);
+    const id = sessionStorage.getItem(key);
+    if (id !== null) return id;
+    const legacyId = sessionStorage.getItem(legacyKeys[key]);
+    if (legacyId !== null) remember(key, legacyId);
+    return legacyId;
   } catch {
     return null;
   }
@@ -35,6 +43,7 @@ function remember(key, id) {
   try {
     if (id) sessionStorage.setItem(key, id);
     else sessionStorage.removeItem(key);
+    sessionStorage.removeItem(legacyKeys[key]);
   } catch {}
 }
 
@@ -266,7 +275,7 @@ export default function Checkout({ enabled, items, showBag, onPaid }) {
           order_id: result.payment.orderId,
           amount: result.checkout.amount,
           currency: "INR",
-          name: "The Golden Thread",
+          name: "Izya",
           description: "Test Mode payment",
           timeout: 600,
           theme: { color: "#5a281f" },
