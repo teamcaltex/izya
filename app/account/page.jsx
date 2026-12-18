@@ -1,3 +1,4 @@
+import { checkoutConfigured } from "../../lib/checkout/config";
 import { storeSession } from "../../lib/supabase";
 import { orderFields } from "../../lib/store";
 import { Orders } from "../orders";
@@ -28,7 +29,7 @@ const notices = {
 };
 
 export default async function Account({ searchParams }) {
-  const [{ client, user }, { notice, page }] = await Promise.all([
+  const [{ client, user }, { notice, page, checkout }] = await Promise.all([
     storeSession(),
     searchParams,
   ]);
@@ -82,7 +83,8 @@ export default async function Account({ searchParams }) {
               <button className="btn">Save profile</button>
             </form>
           )}
-          <h2>My orders</h2>
+          <h2 id="orders">My orders</h2>
+          {checkoutConfigured && <a href="/#Checkout">Return to checkout</a>}
           {orders.error ? (
             <p role="alert">Couldn’t load your orders. Please refresh.</p>
           ) : (
@@ -106,6 +108,9 @@ export default async function Account({ searchParams }) {
         <>
           <h2>Sign in</h2>
           <form action={signIn}>
+            {checkout === "1" && (
+              <input type="hidden" name="return_to" value="checkout" />
+            )}
             <label>
               Email
               <input type="email" name="email" autoComplete="email" required />

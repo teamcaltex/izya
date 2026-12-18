@@ -4,6 +4,7 @@ import {
   supabaseKey,
   supabaseUrl,
 } from "../lib/supabase-config";
+import { checkoutConfigured } from "../lib/checkout/config";
 import Store from "./store";
 
 export const dynamic = "force-dynamic";
@@ -36,5 +37,11 @@ export default async function Home() {
     }
   }
 
-  return <Store products={products} catalogUnavailable={catalogUnavailable} />;
+  return (
+    <Store
+      products={products}
+      catalogUnavailable={catalogUnavailable}
+      checkoutEnabled={checkoutConfigured}
+    />
+  );
 }

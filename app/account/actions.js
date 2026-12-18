@@ -10,13 +10,20 @@ const validPassword = (password) =>
   password.length >= 12 && password.length <= 72;
 
 export async function signIn(form) {
+  const returning = value(form, "return_to") === "checkout";
   const client = await storeClient();
   if (!client) redirect(account + "?notice=unavailable");
   const { error } = await client.auth.signInWithPassword({
     email: value(form, "email").trim(),
     password: value(form, "password"),
   });
-  redirect(error ? account + "?notice=signin" : account);
+  redirect(
+    error
+      ? account + "?notice=signin" + (returning ? "&checkout=1" : "")
+      : returning
+        ? "/#Checkout"
+        : account,
+  );
 }
 
 export async function register(form) {

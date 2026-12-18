@@ -58,7 +58,12 @@ try {
 
     await page.goto(base + "/#Checkout");
     await page
-      .getByRole("heading", { name: "Checkout is currently unavailable" })
+      .getByRole("heading", { name: "Checkout", exact: true })
+      .waitFor();
+    await page
+      .getByText(
+        /Sign in to place an order|Test checkout is currently unavailable/,
+      )
       .waitFor();
     assert.equal(await page.locator("main form").count(), 0);
     assert(
@@ -68,7 +73,7 @@ try {
     );
     assert.deepEqual(failures, []);
     console.log(
-      `Storefront, disabled checkout and unauthenticated admin passed at ${width}px.`,
+      `Storefront, checkout access and unauthenticated admin passed at ${width}px.`,
     );
     await page.close();
   }

@@ -39,6 +39,8 @@ const notices = {
   "product-archived": "Product archived.",
   "invalid-stock":
     "Enter a nonzero adjustment that keeps stock between 0 and 1,000,000.",
+  "reserved-stock":
+    "Some units are reserved for checkout. Try again after the reservation expires.",
   "stock-failed": "Couldn’t adjust inventory. Please try again.",
   "stock-saved": "Inventory updated.",
   "order-conflict":
@@ -288,7 +290,7 @@ export default async function Admin({ searchParams }) {
     products:
       "id, sku, name, description, fabric, color, collection, price_paise, stock_quantity, image_url, is_active",
     customers: "id, email, display_name, created_at",
-    orders: orderFields,
+    orders: orderFields + ", shipping_address",
   };
 
   const [list, active, ...counts] = await Promise.all([
@@ -394,6 +396,7 @@ export default async function Admin({ searchParams }) {
             <Orders
               orders={list.data}
               customer={customer}
+              showDelivery
               controls={(order) => <OrderControls order={order} />}
             />
           )}

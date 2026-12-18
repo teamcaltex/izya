@@ -765,3 +765,15 @@ button:disabled {
   opacity: .6;
   cursor: default;
 }
+
+.checkout-page .checkout-summary {
+  padding-inline-start: 1.25rem;
+}
+.checkout-page .checkout-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.checkout-page .checkout-back {
+  margin-top: 16px;
+}

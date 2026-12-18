@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node smoke.mjs"
+    "test": "node smoke.mjs",
+    "test:checkout": "node --conditions=react-server --test checks/checkout.test.mjs"
   },
   "keywords": [],
   "author": "",

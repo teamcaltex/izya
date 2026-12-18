@@ -1,6 +1,6 @@
 import { orderStatusLabels, price, storeDate } from "../lib/store";
 
-export function Orders({ orders, controls, customer }) {
+export function Orders({ orders, controls, customer, showDelivery }) {
   if (!orders.length) return <p>No orders yet.</p>;
   return (
     <div className="order-list">
@@ -16,6 +16,24 @@ export function Orders({ orders, controls, customer }) {
             </time>
           </p>
           {customer && <p>{customer(order)}</p>}
+          {order.payment_status === "captured" && <p>Payment captured</p>}
+          {order.payment_review && (
+            <p role="status">
+              Inventory review required. This order is on hold.
+            </p>
+          )}
+          {showDelivery && order.shipping_address && (
+            <details>
+              <summary>Delivery details</summary>
+              <p>
+                {order.shipping_address.name} · {order.shipping_address.phone}
+              </p>
+              <p>
+                {order.shipping_address.address}, {order.shipping_address.city},{" "}
+                {order.shipping_address.state} {order.shipping_address.pin}
+              </p>
+            </details>
+          )}
           <ul>
             {order.order_items.map((item) => (
               <li key={item.id}>

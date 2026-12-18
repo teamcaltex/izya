@@ -137,11 +137,13 @@ export async function adjustStock(form) {
   });
   result(
     "products",
-    error?.code === "23514"
-      ? "invalid-stock"
-      : error
-        ? "stock-failed"
-        : "stock-saved",
+    error?.message === "Stock is reserved for checkout"
+      ? "reserved-stock"
+      : error?.code === "23514"
+        ? "invalid-stock"
+        : error
+          ? "stock-failed"
+          : "stock-saved",
   );
 }
 

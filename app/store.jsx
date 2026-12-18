@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { collections as edits, fabrics, price } from "../lib/store";
 import { campaigns } from "./data";
+import Checkout from "./checkout";
 
 const preferencesKey = "golden-thread-preferences";
 const initial = { cart: {}, saved: [] };
@@ -102,7 +103,11 @@ function Hero() {
     </section>
   );
 }
-export default function Store({ products, catalogUnavailable }) {
+export default function Store({
+  products,
+  catalogUnavailable,
+  checkoutEnabled,
+}) {
   const [data, set] = useState(initial),
     [ready, load] = useState(false),
     [route, go] = useState(""),
@@ -419,12 +424,26 @@ export default function Store({ products, catalogUnavailable }) {
             </div>
           </section>
         ) : route === "Checkout" ? (
-          <section className="narrow center">
-            <h2>Checkout is currently unavailable</h2>
-            <button className="btn" onClick={() => show("Shopping bag")}>
-              View bag
-            </button>
-          </section>
+          <Checkout
+            enabled={checkoutEnabled}
+            items={lines.map((product) => ({
+              ...product,
+              quantity: cart[product.id],
+            }))}
+            showBag={() => show("Shopping bag")}
+            onPaid={(purchased) =>
+              set((previous) => {
+                const remaining = { ...previous.cart };
+                for (const item of purchased) {
+                  const quantity =
+                    (remaining[item.product_id] ?? 0) - item.quantity;
+                  if (quantity > 0) remaining[item.product_id] = quantity;
+                  else delete remaining[item.product_id];
+                }
+                return { ...previous, cart: remaining };
+              })
+            }
+          />
         ) : route.startsWith("item-") ? (
           <section className="narrow center">
             <h2>
@@ -586,7 +605,9 @@ export default function Store({ products, catalogUnavailable }) {
                   <strong>Subtotal</strong>
                   <strong>{price(total)}</strong>
                 </div>
-                <p>Checkout is currently unavailable.</p>
+                <a className="btn" href="#Checkout">
+                  Checkout <ArrowRight />
+                </a>
               </>
             ) : (
               <>
