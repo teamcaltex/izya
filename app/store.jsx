@@ -21,12 +21,9 @@ import Checkout from "./checkout";
 const preferencesKey = "izya-preferences";
 const legacyPreferencesKey = "golden-thread-preferences";
 const initial = { cart: {}, saved: [] };
-const logo = (
+const wordmark = (
   <a href="/" className="brand">
-    <img src="/icon.svg" alt="" />{" "}
-    <span>
-      Izya<small>BY CALTEX</small>
-    </span>
+    <img src="/izya-wordmark.svg" width="412" height="220" alt="Izya" />
   </a>
 );
 const photo = (product) =>
@@ -39,7 +36,7 @@ const photo = (product) =>
     />
   ) : (
     <div className="photo-placeholder" aria-hidden="true">
-      <img src="/icon.svg" alt="" />
+      No photo yet
     </div>
   );
 
@@ -303,7 +300,7 @@ export default function Store({
         >
           <Menu />
         </button>
-        {logo}
+        {wordmark}
         <nav>{browse}</nav>
         <div className="tools">
           <button
@@ -507,7 +504,7 @@ export default function Store({
         )}
       </main>
       <footer>
-        {logo}
+        {wordmark}
         <a href="/#All">All Sarees</a>
         <a href="/#Story">Our Story</a>
         <a href="/account">Account</a>

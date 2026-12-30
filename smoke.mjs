@@ -31,7 +31,7 @@ try {
     for (const landmark of ["banner", "contentinfo"]) {
       await page
         .getByRole(landmark)
-        .getByRole("link", { name: "Izya BY CALTEX" })
+        .getByRole("link", { name: "Izya", exact: true })
         .waitFor();
     }
     await page.waitForFunction(() => localStorage.getItem("izya-preferences"));
